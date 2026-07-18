@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE KILLER — Private Contract Services</title>
+  <meta name="description" content="Discreet. Professional. Permanent. Premium private contract services." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0a0a0a',
+            ink: '#111111',
+            slate: '#1a1a1a',
+            panel: '#161616',
+            blood: '#9f1239',
+            'blood-hot': '#be123c',
+            'blood-deep': '#881337',
+            gold: '#d4af37',
+            'gold-bright': '#e8c547',
+            'gold-dim': '#b8962e',
+            mist: '#a8a8b3',
+            soft: '#c4c4cc',
+            bone: '#f0f0f2',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            premium: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            spring: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            snappy: 'cubic-bezier(0.32, 0.72, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --blood: #9f1239;
+      --gold: #d4af37;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f2;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Ambient depth layers */
+    .page-bg {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(159, 18, 57, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 100% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 45%),
+        radial-gradient(ellipse 40% 30% at 0% 60%, rgba(159, 18, 57, 0.06) 0%, transparent 50%),
+        #0a0a0a;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s var(--spring), transform 0.85s var(--spring);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Nav */
+    .nav-glass {
+      background: rgba(10, 10, 10, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .nav-glass.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      box-shadow: 0 8px 40px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Buttons */
+    .btn-blood {
+      background: linear-gradient(180deg, #be123c 0%, #9f1239 55%, #881337 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+        0 1px 0 rgba(255, 255, 255, 0.12) inset,
+        0 8px 28px -6px rgba(159, 18, 57, 0.55);
+      transition: transform 0.35s var(--spring), box-shadow 0.4s var(--ease), filter 0.35s var(--ease);
+    }
+    .btn-blood:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 1px 0 rgba(255, 255, 255, 0.16) inset,
+        0 12px 36px -6px rgba(190, 18, 60, 0.65),
+        0 0 40px -8px rgba(159, 18, 57, 0.5);
+    }
+    .btn-blood:active {
+      transform: translateY(0) scale(0.98);
+      filter: brightness(0.96);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #e8c547 0%, #d4af37 50%, #b8962e 100%);
+      color: #0a0a0a;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+        0 8px 28px -6px rgba(212, 175, 55, 0.45),
+        0 0 32px -8px rgba(212, 175, 55, 0.35);
+      transition: transform 0.35s var(--spring), box-shadow 0.4s var(--ease), filter 0.35s var(--ease);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+        0 14px 40px -6px rgba(212, 175, 55, 0.55),
+        0 0 48px -4px rgba(232, 197, 71, 0.45);
+    }
+    .btn-gold:active { transform: translateY(0) scale(0.98); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+      transition: transform 0.35s var(--spring), border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.8);
+    }
+    .btn-ghost:active { transform: scale(0.98); }
+
+    /* Cards — specialists */
+    .killer-card {
+      background: linear-gradient(165deg, #1c1c1c 0%, #141414 45%, #111111 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.4),
+        0 20px 50px -24px rgba(0, 0, 0, 0.85);
+      transition:
+        transform 0.55s var(--spring),
+        box-shadow 0.55s var(--ease),
+        border-color 0.45s var(--ease);
+    }
+    .killer-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(159, 18, 57, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(159, 18, 57, 0.25),
+        0 0 48px -12px rgba(159, 18, 57, 0.35),
+        0 32px 64px -28px rgba(0, 0, 0, 0.95);
+    }
+
+    .portrait {
+      filter: grayscale(0.55) contrast(1.2) brightness(0.78) saturate(0.7);
+      transition: filter 0.65s var(--ease), transform 0.8s var(--spring);
+    }
+    .killer-card:hover .portrait {
+      filter: grayscale(0.25) contrast(1.25) brightness(0.9) saturate(0.95);
+      transform: scale(1.06);
+    }
+    .portrait-wrap {
+      position: relative;
+    }
+    .portrait-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 35%, transparent 20%, rgba(0,0,0,0.55) 100%),
+        linear-gradient(180deg, rgba(10,10,10,0.15) 0%, transparent 30%, rgba(10,10,10,0.85) 100%),
+        linear-gradient(0deg, rgba(159,18,57,0.12), transparent 40%);
+      z-index: 1;
+      transition: opacity 0.5s var(--ease);
+    }
+    .killer-card:hover .portrait-wrap::after {
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 35%, transparent 25%, rgba(0,0,0,0.4) 100%),
+        linear-gradient(180deg, rgba(10,10,10,0.1) 0%, transparent 30%, rgba(10,10,10,0.8) 100%),
+        linear-gradient(0deg, rgba(159,18,57,0.2), transparent 45%);
+    }
+    .portrait-wrap .portrait-meta {
+      z-index: 2;
+    }
+
+    /* Pricing cards */
+    .price-card {
+      background: linear-gradient(168deg, #1e1e1e 0%, #151515 50%, #121212 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 24px 48px -28px rgba(0, 0, 0, 0.9);
+      transition:
+        transform 0.55s var(--spring),
+        box-shadow 0.55s var(--ease),
+        border-color 0.45s var(--ease);
+    }
+    .price-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 36px 70px -28px rgba(0, 0, 0, 0.95),
+        0 0 40px -20px rgba(255, 255, 255, 0.06);
+    }
+
+    .price-card.featured {
+      border-color: rgba(159, 18, 57, 0.55);
+      background: linear-gradient(168deg, #221218 0%, #1a0f14 40%, #141414 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 0 0 1px rgba(159, 18, 57, 0.2),
+        0 0 60px -20px rgba(159, 18, 57, 0.4),
+        0 28px 56px -28px rgba(0, 0, 0, 0.9);
+    }
+    .price-card.featured:hover {
+      border-color: rgba(190, 18, 60, 0.7);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 0 0 1px rgba(159, 18, 57, 0.35),
+        0 0 70px -16px rgba(159, 18, 57, 0.55),
+        0 40px 72px -28px rgba(0, 0, 0, 0.95);
+    }
+
+    .price-card.executive {
+      border-color: rgba(212, 175, 55, 0.4);
+      background: linear-gradient(168deg, #1f1c12 0%, #18160f 45%, #131313 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 0 0 1px rgba(212, 175, 55, 0.12),
+        0 0 50px -18px rgba(212, 175, 55, 0.25),
+        0 28px 56px -28px rgba(0, 0, 0, 0.9);
+    }
+    .price-card.executive:hover {
+      border-color: rgba(232, 197, 71, 0.55);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 0 0 1px rgba(212, 175, 55, 0.25),
+        0 0 64px -14px rgba(212, 175, 55, 0.4),
+        0 40px 72px -28px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Dominant price numbers */
+    .price-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 5vw, 3.75rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+    }
+    .price-display .currency {
+      font-size: 0.45em;
+      vertical-align: super;
+      font-weight: 600;
+      letter-spacing: 0;
+      opacity: 0.85;
+      margin-right: 0.05em;
+    }
+    .price-display .suffix {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.28em;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #a8a8b3;
+      vertical-align: baseline;
+      margin-left: 0.15em;
+    }
+    .price-card.executive .price-display {
+      background: linear-gradient(135deg, #f5e6a8 0%, #d4af37 50%, #c9a227 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.25));
+    }
+
+    /* Step cards */
+    .step-card {
+      background: linear-gradient(165deg, #1c1c1c 0%, #141414 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.5s var(--spring), border-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(159, 18, 57, 0.35);
+      box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9), 0 0 32px -12px rgba(159, 18, 57, 0.2);
+    }
+
+    /* Service cards */
+    .service-card {
+      background: linear-gradient(165deg, #1a1a1a 0%, #111111 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.5s var(--spring), border-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.3);
+      box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Quote cards */
+    .quote-card {
+      background: linear-gradient(165deg, #1a1a1a 0%, #121212 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.5s var(--spring), border-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .quote-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Filter pills */
+    .filter-pill {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #a8a8b3;
+      transition: all 0.35s var(--ease);
+    }
+    .filter-pill:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #f0f0f2;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .filter-pill.active {
+      background: linear-gradient(180deg, #be123c, #9f1239);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 20px -6px rgba(159, 18, 57, 0.55);
+    }
+    .filter-pill:active { transform: scale(0.96); }
+
+    /* Fields */
+    .field {
+      background: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .field:hover { border-color: rgba(255, 255, 255, 0.16); }
+    .field:focus {
+      outline: none;
+      border-color: rgba(159, 18, 57, 0.6);
+      box-shadow: 0 0 0 3px rgba(159, 18, 57, 0.15);
+      background: #141414;
+    }
+
+    select.field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23a8a8b3' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition: opacity 0.5s var(--spring), transform 0.5s var(--spring);
+    }
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: linear-gradient(165deg, #1a1a1a 0%, #121212 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .faq-item:hover { border-color: rgba(255, 255, 255, 0.12); }
+    .faq-item.open {
+      border-color: rgba(159, 18, 57, 0.35);
+      box-shadow: 0 0 32px -16px rgba(159, 18, 57, 0.25);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s var(--ease), opacity 0.35s var(--ease), padding 0.35s var(--ease);
+    }
+    .faq-item.open .faq-answer {
+      max-height: 280px;
+      opacity: 1;
+    }
+    .faq-chevron {
+      transition: transform 0.4s var(--spring);
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s var(--ease), opacity 0.35s var(--ease);
+    }
+    .mobile-menu.open {
+      max-height: 440px;
+      opacity: 1;
+    }
+    .burger-line {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: #f0f0f2;
+      border-radius: 2px;
+      transition: transform 0.35s var(--spring), opacity 0.25s var(--ease);
+    }
+    .burger-open .burger-top { transform: translateY(6.5px) rotate(45deg); }
+    .burger-open .burger-mid { opacity: 0; transform: scaleX(0); }
+    .burger-open .burger-bot { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Trust bar shimmer edge */
+    .trust-bar {
+      background: linear-gradient(180deg, #161616 0%, #111111 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 60px -20px rgba(159, 18, 57, 0.15) inset;
+    }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.85s linear infinite; }
+
+    @keyframes success-pop {
+      from { opacity: 0; transform: scale(0.9) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .success-anim { animation: success-pop 0.55s var(--spring) both; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(159, 18, 57, 0.5); }
+      50% { opacity: 0.85; box-shadow: 0 0 0 6px rgba(159, 18, 57, 0); }
+    }
+    .live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+    .killer-card.hidden-filter { display: none; }
+
+    /* Link hover underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s var(--ease);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blood), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--spring);
+    }
+    .nav-link:hover { color: #f0f0f2; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Check icon */
+    .check {
+      color: #d4af37;
+      flex-shrink: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f3f; }
+
+    /* Icon circle hover */
+    .icon-circle {
+      transition: transform 0.4s var(--spring), border-color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .group:hover .icon-circle {
+      transform: translateX(3px);
+      background: rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body class="page-bg text-bone overflow-x-hidden">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-[72px]">
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <span class="flex items-center justify-center w-9 h-9 rounded-full border border-blood/50 bg-blood/15 group-hover:bg-blood/25 group-hover:border-blood/80 group-hover:shadow-[0_0_20px_-4px_rgba(159,18,57,0.6)] transition-all duration-500 ease-premium">
+            <svg class="w-4 h-4 text-blood-hot" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v14M12 17l-1.5 4h3L12 17zM10 8h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 5.5c0-1 .5-1.5 1-1.5s1 .5 1 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="font-display text-xl sm:text-2xl tracking-[0.14em] font-semibold text-bone group-hover:text-white transition-colors duration-300">THE KILLER</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-9" aria-label="Primary">
+          <a href="#services" class="nav-link text-sm text-mist tracking-wide">Services</a>
+          <a href="#specialists" class="nav-link text-sm text-mist tracking-wide">Specialists</a>
+          <a href="#pricing" class="nav-link text-sm text-mist tracking-wide">Pricing</a>
+          <a href="#how-it-works" class="nav-link text-sm text-mist tracking-wide">How it Works</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <button type="button" id="btn-portal" class="btn-ghost text-sm text-soft px-5 py-2.5 rounded-full tracking-wide">
+            Client Portal
+          </button>
+          <a href="#specialists" class="btn-blood group inline-flex items-center gap-2.5 text-sm font-semibold text-white px-5 py-2.5 rounded-full">
+            Initiate Contract
+            <span class="icon-circle w-6 h-6 rounded-full bg-black/25 flex items-center justify-center">
+              <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <button type="button" id="burger" class="lg:hidden flex flex-col justify-center items-center w-11 h-11 gap-[5px]" aria-label="Toggle menu" aria-expanded="false">
+          <span class="burger-line burger-top"></span>
+          <span class="burger-line burger-mid"></span>
+          <span class="burger-line burger-bot"></span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-white/[0.06]">
+        <nav class="flex flex-col py-4 gap-0.5" aria-label="Mobile">
+          <a href="#services" class="mobile-link px-2 py-3.5 text-soft hover:text-white transition-colors duration-300">Services</a>
+          <a href="#specialists" class="mobile-link px-2 py-3.5 text-soft hover:text-white transition-colors duration-300">Specialists</a>
+          <a href="#pricing" class="mobile-link px-2 py-3.5 text-soft hover:text-white transition-colors duration-300">Pricing</a>
+          <a href="#how-it-works" class="mobile-link px-2 py-3.5 text-soft hover:text-white transition-colors duration-300">How it Works</a>
+          <div class="flex flex-col gap-2.5 pt-4 mt-2 border-t border-white/[0.06]">
+            <button type="button" id="btn-portal-mobile" class="btn-ghost w-full text-sm text-soft rounded-full py-3">Client Portal</button>
+            <a href="#specialists" class="mobile-link btn-blood w-full text-center text-sm font-semibold text-white rounded-full py-3">Initiate Contract</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative min-h-[100dvh] flex items-center pt-24 pb-20">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="absolute top-[15%] left-1/2 -translate-x-1/2 w-[700px] h-[420px] bg-blood/20 blur-[140px] rounded-full"></div>
+        <div class="absolute bottom-[10%] right-[10%] w-[280px] h-[280px] bg-gold/5 blur-[100px] rounded-full"></div>
+      </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-3xl">
+          <p class="reveal inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.24em] text-gold font-semibold mb-7">
+            <span class="live-dot w-1.5 h-1.5 rounded-full bg-blood-hot"></span>
+            Private Membership Network
+          </p>
+          <h1 class="reveal font-display text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] font-bold tracking-tight leading-[0.98] text-white mb-6">
+            PROBLEMS END HERE.
+          </h1>
+          <p class="reveal text-lg sm:text-xl text-soft font-medium tracking-wide mb-4">
+            Discreet. Professional. Permanent.
+          </p>
+          <p class="reveal text-base text-mist max-w-md leading-relaxed mb-10">
+            Elite contract specialists for situations that require absolute resolution. Encrypted. Escrowed. Final.
+          </p>
+          <div class="reveal flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#specialists" class="btn-blood group inline-flex items-center gap-2.5 text-sm font-semibold text-white px-7 py-3.5 rounded-full">
+              Browse Specialists
+              <span class="icon-circle w-7 h-7 rounded-full bg-black/25 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a href="#how-it-works" class="btn-ghost inline-flex items-center text-sm font-semibold text-bone px-7 py-3.5 rounded-full">
+              How Contracts Work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar relative" aria-label="Network statistics">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-4">
+          <div class="reveal text-center lg:text-left">
+            <p class="font-display text-4xl md:text-[2.75rem] text-white font-bold tracking-tight">98.7%</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist mt-2 font-medium">Success Rate</p>
+          </div>
+          <div class="reveal text-center lg:text-left" style="transition-delay:70ms">
+            <p class="font-display text-4xl md:text-[2.75rem] text-white font-bold tracking-tight">14,872</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist mt-2 font-medium">Contracts Completed</p>
+          </div>
+          <div class="reveal text-center lg:text-left" style="transition-delay:140ms">
+            <p class="font-display text-4xl md:text-[2.75rem] text-white font-bold tracking-tight">47</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist mt-2 font-medium">Countries</p>
+          </div>
+          <div class="reveal text-center lg:text-left" style="transition-delay:210ms">
+            <p class="font-display text-4xl md:text-[2.75rem] text-white font-bold tracking-tight">4.96<span class="text-gold text-2xl align-super ml-0.5">★</span></p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist mt-2 font-medium">Average Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="relative py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 md:mb-16 max-w-xl">
+          <h2 class="font-display text-4xl md:text-5xl lg:text-[3.25rem] text-white font-bold tracking-tight mb-4">How It Works</h2>
+          <p class="text-mist text-base leading-relaxed">Four quiet steps between your problem and its permanent resolution. No trails. No small talk.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="reveal step-card rounded-2xl p-6 md:p-7">
+            <span class="font-display text-5xl text-blood-hot/90 font-bold leading-none">01</span>
+            <h3 class="mt-6 text-lg text-white font-semibold tracking-wide">Submit Brief</h3>
+            <p class="mt-2.5 text-sm text-mist leading-relaxed">Share only what is necessary. Encrypted intake. Zero metadata retained beyond the job.</p>
+          </article>
+          <article class="reveal step-card rounded-2xl p-6 md:p-7" style="transition-delay:80ms">
+            <span class="font-display text-5xl text-blood-hot/90 font-bold leading-none">02</span>
+            <h3 class="mt-6 text-lg text-white font-semibold tracking-wide">Match Specialist</h3>
+            <p class="mt-2.5 text-sm text-mist leading-relaxed">We pair you with an operative whose specialty, region, and temperament fit the brief.</p>
+          </article>
+          <article class="reveal step-card rounded-2xl p-6 md:p-7" style="transition-delay:160ms">
+            <span class="font-display text-5xl text-blood-hot/90 font-bold leading-none">03</span>
+            <h3 class="mt-6 text-lg text-white font-semibold tracking-wide">Escrow &amp; Approve</h3>
+            <p class="mt-2.5 text-sm text-mist leading-relaxed">Funds held in multi-sig crypto escrow. Release only on verified completion.</p>
+          </article>
+          <article class="reveal step-card rounded-2xl p-6 md:p-7" style="transition-delay:240ms">
+            <span class="font-display text-5xl text-blood-hot/90 font-bold leading-none">04</span>
+            <h3 class="mt-6 text-lg text-white font-semibold tracking-wide">Quiet Resolution</h3>
+            <p class="mt-2.5 text-sm text-mist leading-relaxed">You receive a single-line confirmation. The rest is handled. Permanently.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="relative py-24 md:py-28 border-t border-white/[0.06]">
+      <div class="absolute inset-0 bg-ink/60 pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12 max-w-xl">
+          <h2 class="font-display text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">Services</h2>
+          <p class="text-mist text-base leading-relaxed">Capabilities selected for precision, deniability, and taste. We do not advertise what we do not excel at.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="reveal service-card rounded-2xl p-7 md:p-8">
+            <div class="w-11 h-11 rounded-full border border-gold/40 bg-gold/5 flex items-center justify-center mb-5">
+              <svg class="w-4 h-4 text-gold" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>
+            </div>
+            <h3 class="text-white text-lg font-semibold mb-2">Precision Work</h3>
+            <p class="text-sm text-mist leading-relaxed">Single-target contracts. Clean methodology. No collateral, no spectacle, no second visits.</p>
+          </div>
+          <div class="reveal service-card rounded-2xl p-7 md:p-8" style="transition-delay:80ms">
+            <div class="w-11 h-11 rounded-full border border-gold/40 bg-gold/5 flex items-center justify-center mb-5">
+              <svg class="w-4 h-4 text-gold" viewBox="0 0 16 16" fill="none"><path d="M2 12L8 3l6 9H2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="text-white text-lg font-semibold mb-2">Strategic Extraction</h3>
+            <p class="text-sm text-mist leading-relaxed">Assets, evidence, or people who need to vanish from a narrative. Quietly rewritten history.</p>
+          </div>
+          <div class="reveal service-card rounded-2xl p-7 md:p-8" style="transition-delay:160ms">
+            <div class="w-11 h-11 rounded-full border border-gold/40 bg-gold/5 flex items-center justify-center mb-5">
+              <svg class="w-4 h-4 text-gold" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-white text-lg font-semibold mb-2">Executive Packages</h3>
+            <p class="text-sm text-mist leading-relaxed">Full-service solutions for complex situations. Dedicated handler, multi-operative support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALISTS -->
+    <section id="specialists" class="relative py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="font-display text-4xl md:text-5xl lg:text-[3.25rem] text-white font-bold tracking-tight mb-4">Meet Our Specialists</h2>
+            <p class="text-mist text-base leading-relaxed">Hand-vetted operatives. Each has a record, a rate, and a preferred method. Choose carefully.</p>
+          </div>
+          <div>
+            <label class="sr-only" for="sort-select">Sort by</label>
+            <select id="sort-select" class="field text-sm text-bone rounded-full px-5 py-2.5 min-w-[170px] cursor-pointer font-medium">
+              <option value="rating">Sort: Rating</option>
+              <option value="price-asc">Sort: Price ↑</option>
+              <option value="price-desc">Sort: Price ↓</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reveal flex flex-wrap gap-2 mb-10" id="specialty-filters" role="group" aria-label="Filter by specialty">
+          <button type="button" class="filter-pill active px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="all">All</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Infiltration">Infiltration</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Close Quarters">Close Quarters</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Long Range">Long Range</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Maritime">Maritime</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Shadow Ops">Shadow Ops</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs tracking-wide font-semibold" data-filter="Ghost Protocol">Ghost Protocol</button>
+        </div>
+
+        <div id="specialists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <!-- SPECTER -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden"
+            data-name="SPECTER" data-specialty="Infiltration" data-rating="4.98" data-price="85000" data-reviews="214">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/specter.jpg" alt="Operative SPECTER" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">SPECTER</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Infiltration</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">Former intelligence. Specializes in high-security environments where doors were never meant to open.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.98 (214)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$85k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="SPECTER" data-price="85000" data-specialty="Infiltration">
+                Hire SPECTER
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- WRAITH -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden" style="transition-delay:60ms"
+            data-name="WRAITH" data-specialty="Shadow Ops" data-rating="4.95" data-price="72000" data-reviews="189">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/wraith.jpg" alt="Operative WRAITH" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">WRAITH</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Shadow Ops</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">Never photographed twice in the same light. Prefers jobs that leave no story for investigators to tell.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.95 (189)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$72k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="WRAITH" data-price="72000" data-specialty="Shadow Ops">
+                Hire WRAITH
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- VIPER -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden" style="transition-delay:120ms"
+            data-name="VIPER" data-specialty="Close Quarters" data-rating="4.92" data-price="68000" data-reviews="156">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/viper.jpg" alt="Operative VIPER" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">VIPER</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Close Quarters</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">Elegant when proximity is unavoidable. Fast, quiet, and unnervingly calm under pressure.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.92 (156)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$68k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="VIPER" data-price="68000" data-specialty="Close Quarters">
+                Hire VIPER
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- KRAKEN -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden" style="transition-delay:180ms"
+            data-name="KRAKEN" data-specialty="Maritime" data-rating="4.89" data-price="95000" data-reviews="98">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/kraken.jpg" alt="Operative KRAKEN" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">KRAKEN</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Maritime</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">Oceans, ports, and private yachts. If it floats, sinks, or sails, Kraken already knows the exit.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.89 (98)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$95k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="KRAKEN" data-price="95000" data-specialty="Maritime">
+                Hire KRAKEN
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- SHADE -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden" style="transition-delay:240ms"
+            data-name="SHADE" data-specialty="Long Range" data-rating="4.97" data-price="110000" data-reviews="241">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/shade.jpg" alt="Operative SHADE" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">SHADE</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Long Range</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">Patience measured in hours, distance measured in certainty. Never needs a second round.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.97 (241)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$110k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="SHADE" data-price="110000" data-specialty="Long Range">
+                Hire SHADE
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PHANTOM -->
+          <article class="killer-card reveal rounded-2xl overflow-hidden" style="transition-delay:300ms"
+            data-name="PHANTOM" data-specialty="Ghost Protocol" data-rating="4.94" data-price="125000" data-reviews="132">
+            <div class="portrait-wrap relative aspect-[4/5] overflow-hidden bg-slate">
+              <img src="assets/phantom.jpg" alt="Operative PHANTOM" class="portrait w-full h-full object-cover object-top" width="600" height="750" loading="lazy" />
+              <div class="portrait-meta absolute bottom-0 left-0 right-0 p-5">
+                <p class="font-display text-2xl tracking-[0.2em] text-white font-bold drop-shadow-lg">PHANTOM</p>
+                <p class="text-xs text-gold tracking-[0.16em] mt-1 font-semibold uppercase">Ghost Protocol</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <p class="text-sm text-mist leading-relaxed">The option when the target must simply cease to have existed. Expensive. Absolute.</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-gold text-sm font-medium">★★★★★ <span class="text-mist text-xs ml-1 font-normal">4.94 (132)</span></span>
+                <span class="font-display text-2xl text-white font-bold tracking-tight">$125k</span>
+              </div>
+              <button type="button" class="hire-btn btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-3.5 rounded-full"
+                data-name="PHANTOM" data-price="125000" data-specialty="Ghost Protocol">
+                Hire PHANTOM
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p id="no-results" class="hidden text-center text-mist py-14 text-sm">No specialists match this filter. Adjust your criteria.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="relative py-24 md:py-32 border-t border-white/[0.06]">
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-void to-ink/40 pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 md:mb-16 max-w-xl">
+          <h2 class="font-display text-4xl md:text-5xl lg:text-[3.25rem] text-white font-bold tracking-tight mb-4">Contract Packages</h2>
+          <p class="text-mist text-base leading-relaxed">Transparent tiers. Escrow included. Specialist fees billed separately where noted.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+          <!-- Basic -->
+          <article class="reveal price-card rounded-2xl p-6 md:p-8 flex flex-col">
+            <h3 class="text-white text-xl font-semibold tracking-wide">Basic</h3>
+            <p class="text-sm text-mist mt-1.5">Single target, standard window</p>
+            <p class="price-display mt-8 mb-1">
+              <span class="currency">$</span>45k
+              <span class="suffix">base</span>
+            </p>
+            <ul class="mt-8 space-y-3.5 text-sm text-soft flex-1">
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Encrypted brief intake</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> 1 operative assignment</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Crypto escrow</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> 14-day execution window</li>
+            </ul>
+            <button type="button" class="package-btn btn-ghost mt-9 w-full text-sm font-semibold text-bone py-3.5 rounded-full"
+              data-name="Basic Package" data-price="45000" data-specialty="Standard Contract">
+              Select Basic
+            </button>
+          </article>
+
+          <!-- Clean Job -->
+          <article class="reveal price-card featured relative rounded-2xl p-6 md:p-8 flex flex-col" style="transition-delay:80ms">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] bg-gradient-to-r from-blood-hot to-blood text-white px-4 py-1.5 rounded-full font-bold whitespace-nowrap shadow-[0_8px_24px_-6px_rgba(159,18,57,0.7)]">
+              Most Chosen
+            </span>
+            <h3 class="text-white text-xl font-semibold tracking-wide">Clean Job</h3>
+            <p class="text-sm text-mist mt-1.5">Precision with full deniability</p>
+            <p class="price-display mt-8 mb-1">
+              <span class="currency">$</span>89k
+              <span class="suffix">base</span>
+            </p>
+            <ul class="mt-8 space-y-3.5 text-sm text-soft flex-1">
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Everything in Basic</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Priority specialist match</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Scene hygiene protocol</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> 7-day priority window</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Dedicated handler</li>
+            </ul>
+            <button type="button" class="package-btn btn-blood mt-9 w-full text-sm font-semibold text-white py-3.5 rounded-full"
+              data-name="Clean Job" data-price="89000" data-specialty="Priority Contract">
+              Select Clean Job
+            </button>
+          </article>
+
+          <!-- Executive -->
+          <article class="reveal price-card executive rounded-2xl p-6 md:p-8 flex flex-col" style="transition-delay:160ms">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h3 class="text-white text-xl font-semibold tracking-wide">Executive</h3>
+              <span class="text-[10px] font-bold text-void bg-gradient-to-r from-gold-bright to-gold px-2.5 py-1 rounded-full tracking-[0.14em] shadow-[0_0_20px_-4px_rgba(212,175,55,0.6)]">GOLD</span>
+            </div>
+            <p class="text-sm text-mist mt-1.5">Complex multi-vector work</p>
+            <p class="price-display mt-8 mb-1">
+              <span class="currency">$</span>175k
+              <span class="suffix">base</span>
+            </p>
+            <ul class="mt-8 space-y-3.5 text-sm text-soft flex-1">
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Up to 3 operatives</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Cross-border logistics</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Contingency planning</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> 48-hour rapid response</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Post-op silence guarantee</li>
+            </ul>
+            <button type="button" class="package-btn btn-gold mt-9 w-full text-sm font-bold py-3.5 rounded-full"
+              data-name="Executive Package" data-price="175000" data-specialty="Gold Tier">
+              Select Executive
+            </button>
+          </article>
+
+          <!-- Custom -->
+          <article class="reveal price-card rounded-2xl p-6 md:p-8 flex flex-col" style="transition-delay:240ms">
+            <h3 class="text-white text-xl font-semibold tracking-wide">Custom</h3>
+            <p class="text-sm text-mist mt-1.5">Bespoke. By invitation only.</p>
+            <p class="price-display mt-8 mb-1" style="font-size:clamp(2.5rem,4.5vw,3.25rem)">
+              Quote
+              <span class="suffix">only</span>
+            </p>
+            <ul class="mt-8 space-y-3.5 text-sm text-soft flex-1">
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Full operational design</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Multi-region coverage</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> White-glove discretion</li>
+              <li class="flex gap-3 items-start"><span class="check mt-0.5">✓</span> Direct line to council</li>
+            </ul>
+            <button type="button" id="btn-custom-quote" class="btn-ghost mt-9 w-full text-sm font-semibold text-bone py-3.5 rounded-full hover:!border-gold/40 hover:!text-gold">
+              Request Consultation
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="relative py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 max-w-xl">
+          <h2 class="font-display text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">Client Reflections</h2>
+          <p class="text-mist text-base leading-relaxed">Anonymous by design. Verified through escrow completion only.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <blockquote class="reveal quote-card rounded-2xl p-7 md:p-8">
+            <p class="text-bone/95 text-base leading-relaxed font-normal">"I expected efficiency. I did not expect elegance. My problem simply stopped existing. No residual noise."</p>
+            <footer class="mt-6 flex items-center justify-between">
+              <cite class="not-italic text-xs tracking-[0.16em] uppercase text-mist font-medium">Client · Geneva</cite>
+              <span class="text-gold text-sm">★★★★★</span>
+            </footer>
+          </blockquote>
+          <blockquote class="reveal quote-card rounded-2xl p-7 md:p-8" style="transition-delay:80ms">
+            <p class="text-bone/95 text-base leading-relaxed font-normal">"SHADE delivered before the window closed. The invoice was the loudest part of the entire engagement."</p>
+            <footer class="mt-6 flex items-center justify-between">
+              <cite class="not-italic text-xs tracking-[0.16em] uppercase text-mist font-medium">Client · Tokyo</cite>
+              <span class="text-gold text-sm">★★★★★</span>
+            </footer>
+          </blockquote>
+          <blockquote class="reveal quote-card rounded-2xl p-7 md:p-8" style="transition-delay:160ms">
+            <p class="text-bone/95 text-base leading-relaxed font-normal">"Cold. Professional. Slightly unnerving in the best possible way. I will not need them again. That is the point."</p>
+            <footer class="mt-6 flex items-center justify-between">
+              <cite class="not-italic text-xs tracking-[0.16em] uppercase text-mist font-medium">Client · Dubai</cite>
+              <span class="text-gold text-sm">★★★★★</span>
+            </footer>
+          </blockquote>
+          <blockquote class="reveal quote-card rounded-2xl p-7 md:p-8" style="transition-delay:240ms">
+            <p class="text-bone/95 text-base leading-relaxed font-normal">"The Clean Job package is aptly named. Handlers who understand silence is a feature, not a courtesy."</p>
+            <footer class="mt-6 flex items-center justify-between">
+              <cite class="not-italic text-xs tracking-[0.16em] uppercase text-mist font-medium">Client · New York</cite>
+              <span class="text-gold text-sm">★★★★★</span>
+            </footer>
+          </blockquote>
+          <blockquote class="reveal md:col-span-2 quote-card rounded-2xl p-8 md:p-10 border-l-[3px] border-l-blood" style="transition-delay:300ms">
+            <p class="text-bone text-xl md:text-2xl leading-relaxed font-display italic max-w-3xl">"I spent a decade building something someone else wanted to unbuild. THE KILLER restored the equilibrium. Discreet enough that even I almost forgot it happened."</p>
+            <footer class="mt-7 flex items-center justify-between flex-wrap gap-3">
+              <cite class="not-italic text-xs tracking-[0.16em] uppercase text-mist font-medium">Client · London · Executive Package</cite>
+              <span class="text-gold text-sm">★★★★★</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="relative py-24 md:py-32 border-t border-white/[0.06]">
+      <div class="absolute inset-0 bg-ink/50 pointer-events-none"></div>
+      <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12 text-center">
+          <h2 class="font-display text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">Questions</h2>
+          <p class="text-mist text-base">The ones we are willing to answer in writing.</p>
+        </div>
+        <div class="space-y-3" id="faq-list">
+          <div class="faq-item reveal rounded-xl overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4.5 text-left" aria-expanded="false">
+              <span class="text-sm sm:text-base text-bone font-semibold">Is this service legal?</span>
+              <svg class="faq-chevron w-4 h-4 text-mist shrink-0" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-answer px-5">
+              <p class="text-sm text-mist pb-5 leading-relaxed">THE KILLER is a fictional creative project. No real services are offered. Within our fiction: we operate where discretion is currency, and we do not discuss jurisdictions over unencrypted channels.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal rounded-xl overflow-hidden" style="transition-delay:40ms">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4.5 text-left" aria-expanded="false">
+              <span class="text-sm sm:text-base text-bone font-semibold">How does payment work?</span>
+              <svg class="faq-chevron w-4 h-4 text-mist shrink-0" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-answer px-5">
+              <p class="text-sm text-mist pb-5 leading-relaxed">Crypto escrow only: BTC, ETH, USDT, or XMR. Funds release on verified completion. No cards, no wires, nothing that leaves a conventional paper trail.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal rounded-xl overflow-hidden" style="transition-delay:80ms">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4.5 text-left" aria-expanded="false">
+              <span class="text-sm sm:text-base text-bone font-semibold">Can I request a specific specialist?</span>
+              <svg class="faq-chevron w-4 h-4 text-mist shrink-0" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-answer px-5">
+              <p class="text-sm text-mist pb-5 leading-relaxed">Yes. Use Hire on any specialist card. High-demand operatives may be mid-contract. We propose an equivalent if needed.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal rounded-xl overflow-hidden" style="transition-delay:120ms">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4.5 text-left" aria-expanded="false">
+              <span class="text-sm sm:text-base text-bone font-semibold">What if something goes wrong?</span>
+              <svg class="faq-chevron w-4 h-4 text-mist shrink-0" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-answer px-5">
+              <p class="text-sm text-mist pb-5 leading-relaxed">Success rate is 98.7%. For the rest, escrow stays locked and a secondary operative deploys at no additional base fee. Contracts do not stay unfinished.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal rounded-xl overflow-hidden" style="transition-delay:160ms">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4.5 text-left" aria-expanded="false">
+              <span class="text-sm sm:text-base text-bone font-semibold">Do you offer refunds?</span>
+              <svg class="faq-chevron w-4 h-4 text-mist shrink-0" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-answer px-5">
+              <p class="text-sm text-mist pb-5 leading-relaxed">Cancellations before deployment: full escrow return less a 5% processing fee. After deployment: no refunds. Permanence is the product.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="relative py-24 md:py-36">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-blood/15 blur-[110px] rounded-full"></div>
+      </div>
+      <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="reveal">
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-tight mb-5">
+            Ready to close the matter?
+          </h2>
+          <p class="text-mist text-base md:text-lg mb-10 max-w-md mx-auto leading-relaxed">
+            Select a specialist. Submit a brief. Walk away lighter.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="#specialists" class="btn-blood group inline-flex items-center gap-2.5 text-sm font-semibold text-white px-8 py-3.5 rounded-full">
+              Initiate Contract
+              <span class="icon-circle w-7 h-7 rounded-full bg-black/25 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <button type="button" id="btn-portal-cta" class="btn-ghost text-sm font-semibold text-soft px-8 py-3.5 rounded-full">
+              Client Portal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/[0.07] bg-void">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+        <div>
+          <a href="#top" class="flex items-center gap-2.5 group">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full border border-blood/50 bg-blood/15">
+              <svg class="w-3.5 h-3.5 text-blood-hot" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v14M12 17l-1.5 4h3L12 17zM10 8h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="font-display text-lg tracking-[0.14em] font-semibold text-bone">THE KILLER</span>
+          </a>
+          <p class="mt-4 text-sm text-mist max-w-xs leading-relaxed">Private contract services for situations that require a permanent solution.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist/70 mb-3.5 font-semibold">Navigate</p>
+            <ul class="space-y-2.5 text-mist">
+              <li><a href="#specialists" class="hover:text-white transition-colors duration-300">Specialists</a></li>
+              <li><a href="#pricing" class="hover:text-white transition-colors duration-300">Pricing</a></li>
+              <li><a href="#how-it-works" class="hover:text-white transition-colors duration-300">How it Works</a></li>
+              <li><a href="#faq" class="hover:text-white transition-colors duration-300">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist/70 mb-3.5 font-semibold">Network</p>
+            <ul class="space-y-2.5 text-mist">
+              <li><button type="button" class="hover:text-white transition-colors duration-300 portal-link">Client Portal</button></li>
+              <li><a href="#services" class="hover:text-white transition-colors duration-300">Services</a></li>
+            </ul>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-mist/70 mb-3.5 font-semibold">Contact</p>
+            <p class="text-mist text-sm">secure@thekiller.fiction</p>
+            <p class="text-mist/55 text-xs mt-2">Signal only. No voicemail.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-xs text-mist/50 max-w-xl leading-relaxed">
+          THE KILLER is a fictional creative project for entertainment purposes only. No real illegal services are offered, facilitated, or endorsed.
+        </p>
+        <p class="text-xs text-mist/40 shrink-0">© 2026 THE KILLER</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
+    <div class="modal-panel relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-gradient-to-b from-[#1c1c1c] to-[#121212] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(159,18,57,0.25)]">
+      <button type="button" class="modal-close absolute top-4 right-4 w-9 h-9 rounded-full border border-white/10 text-mist hover:text-white hover:border-white/25 hover:bg-white/5 flex items-center justify-center transition-all duration-300 z-10" aria-label="Close">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+
+      <div id="booking-form-view" class="p-6 sm:p-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">New Contract</p>
+        <h2 id="booking-title" class="font-display text-3xl sm:text-4xl text-white font-bold tracking-tight mb-1">
+          Hire <span id="modal-killer-name">SPECTER</span>
+        </h2>
+        <p class="text-sm text-mist mb-7"><span id="modal-specialty">Infiltration</span> · Base from <span id="modal-base-display" class="text-soft font-semibold">$85,000</span></p>
+
+        <form id="booking-form" class="space-y-5" novalidate>
+          <div>
+            <label for="target-details" class="block text-[11px] uppercase tracking-[0.16em] text-mist mb-2 font-semibold">Target Details</label>
+            <textarea id="target-details" name="target" rows="3" required placeholder="Location, pattern of life, constraints. Keep it factual."
+              class="field w-full rounded-xl px-4 py-3.5 text-sm text-bone placeholder:text-mist/40 resize-none"></textarea>
+          </div>
+          <div>
+            <label for="timeline" class="block text-[11px] uppercase tracking-[0.16em] text-mist mb-2 font-semibold">Preferred Timeline</label>
+            <select id="timeline" name="timeline" class="field w-full rounded-xl px-4 py-3.5 text-sm text-bone cursor-pointer font-medium">
+              <option value="1.0">Standard (14 days)</option>
+              <option value="1.15">Priority (7 days) · +15%</option>
+              <option value="1.35">Rush (48 hours) · +35%</option>
+              <option value="1.6">Immediate (24 hours) · +60%</option>
+            </select>
+          </div>
+          <div>
+            <label for="payment" class="block text-[11px] uppercase tracking-[0.16em] text-mist mb-2 font-semibold">Payment Method</label>
+            <select id="payment" name="payment" class="field w-full rounded-xl px-4 py-3.5 text-sm text-bone cursor-pointer font-medium">
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+              <option value="USDT">Tether (USDT)</option>
+              <option value="XMR">Monero (XMR)</option>
+            </select>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-void/80 p-5 flex items-center justify-between gap-4 shadow-inner">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-mist font-semibold">Estimated Total</p>
+              <p class="text-[11px] text-mist/60 mt-1">Base + timeline premium · escrow included</p>
+            </div>
+            <p id="estimated-total" class="font-display text-4xl text-white font-bold tracking-tight">$85,000</p>
+          </div>
+          <button type="submit" id="confirm-contract" class="btn-blood w-full group inline-flex items-center justify-center gap-2 text-sm font-semibold text-white py-4 rounded-full">
+            Confirm Contract
+            <svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="text-[11px] text-center text-mist/50">By confirming, you acknowledge this is a fictional transaction for entertainment.</p>
+        </form>
+      </div>
+
+      <div id="booking-loading" class="hidden p-14 sm:p-16 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-blood/40 bg-blood/10 mb-6 shadow-[0_0_40px_-8px_rgba(159,18,57,0.5)]">
+          <svg class="w-7 h-7 text-blood-hot spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.25"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <p class="font-display text-3xl text-white font-semibold mb-2">Encrypting brief…</p>
+        <p class="text-sm text-mist">Routing through secure channel</p>
+      </div>
+
+      <div id="booking-success" class="hidden p-8 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/50 bg-gold/10 mb-6 shadow-[0_0_40px_-8px_rgba(212,175,55,0.45)]">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">Contract Active</p>
+        <h3 class="font-display text-3xl sm:text-4xl text-white font-bold mb-3">Brief Received</h3>
+        <p class="text-sm text-mist leading-relaxed max-w-sm mx-auto mb-7">
+          Your executor has been briefed via secure channel. A handler will confirm operational window within 4 hours.
+        </p>
+        <div class="rounded-xl border border-white/10 bg-void px-5 py-4 mb-8 inline-block">
+          <p class="text-[10px] uppercase tracking-[0.18em] text-mist mb-1.5 font-semibold">Contract ID</p>
+          <p id="contract-id" class="font-mono text-base text-gold tracking-wider font-semibold">TK-0000-0000</p>
+        </div>
+        <button type="button" class="modal-close btn-ghost w-full text-sm font-semibold text-bone py-3.5 rounded-full">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTAL MODAL -->
+  <div id="portal-modal" class="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="portal-title" hidden>
+    <div class="modal-panel relative w-full max-w-md rounded-2xl border border-white/10 bg-gradient-to-b from-[#1c1c1c] to-[#121212] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] p-6 sm:p-8">
+      <button type="button" class="portal-close absolute top-4 right-4 w-9 h-9 rounded-full border border-white/10 text-mist hover:text-white hover:border-white/25 hover:bg-white/5 flex items-center justify-center transition-all duration-300" aria-label="Close">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+
+      <div id="portal-login-view">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">Secure Access</p>
+        <h2 id="portal-title" class="font-display text-3xl text-white font-bold tracking-tight mb-2">Client Portal</h2>
+        <p class="text-sm text-mist mb-7">Members only. One-time codes. No passwords on disk.</p>
+        <form id="portal-form" class="space-y-4">
+          <div>
+            <label for="portal-id" class="block text-[11px] uppercase tracking-[0.16em] text-mist mb-2 font-semibold">Client ID</label>
+            <input type="text" id="portal-id" required placeholder="TK-CLIENT-••••"
+              class="field w-full rounded-xl px-4 py-3.5 text-sm text-bone placeholder:text-mist/40" autocomplete="username" />
+          </div>
+          <div>
+            <label for="portal-key" class="block text-[11px] uppercase tracking-[0.16em] text-mist mb-2 font-semibold">Access Key</label>
+            <input type="password" id="portal-key" required placeholder="••••••••••••"
+              class="field w-full rounded-xl px-4 py-3.5 text-sm text-bone placeholder:text-mist/40" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn-blood w-full text-sm font-semibold text-white py-3.5 rounded-full">Authenticate</button>
+        </form>
+        <p class="mt-4 text-[11px] text-center text-mist/50">Demo portal. Any credentials will be politely declined.</p>
+      </div>
+
+      <div id="portal-result" class="hidden text-center py-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-white/12 bg-slate mb-5">
+          <svg class="w-6 h-6 text-mist" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="font-display text-2xl text-white font-bold mb-2">Access Denied</h3>
+        <p class="text-sm text-mist leading-relaxed mb-7">Credentials not recognized on this terminal. Contact your handler via secure channel if you believe this is an error. Or enjoy the fiction.</p>
+        <button type="button" class="portal-close btn-ghost w-full text-sm font-semibold text-bone py-3.5 rounded-full">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Scroll reveal */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* Nav scroll state */
+      const navbar = document.getElementById('navbar');
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      /* Mobile menu */
+      const burger = document.getElementById('burger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      function toggleMobile(force) {
+        const open = force !== undefined ? force : !mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open', open);
+        burger.classList.toggle('burger-open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      burger.addEventListener('click', () => toggleMobile());
+      document.querySelectorAll('.mobile-link').forEach((a) => {
+        a.addEventListener('click', () => toggleMobile(false));
+      });
+
+      /* FAQ */
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach((i) => {
+            i.classList.remove('open');
+            i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* Specialists filter + sort */
+      const grid = document.getElementById('specialists-grid');
+      const cards = Array.from(grid.querySelectorAll('.killer-card'));
+      const noResults = document.getElementById('no-results');
+      let activeFilter = 'all';
+      let activeSort = 'rating';
+
+      function applyFilterSort() {
+        let visible = cards.filter((card) => {
+          const match = activeFilter === 'all' || card.dataset.specialty === activeFilter;
+          card.classList.toggle('hidden-filter', !match);
+          return match;
+        });
+        visible.sort((a, b) => {
+          if (activeSort === 'rating') return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+          if (activeSort === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+          if (activeSort === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+          return 0;
+        });
+        visible.forEach((card) => grid.appendChild(card));
+        cards.filter((c) => c.classList.contains('hidden-filter')).forEach((c) => grid.appendChild(c));
+        noResults.classList.toggle('hidden', visible.length > 0);
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeFilter = pill.dataset.filter;
+          applyFilterSort();
+        });
+      });
+
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        activeSort = e.target.value;
+        applyFilterSort();
+      });
+
+      /* Booking modal */
+      const bookingModal = document.getElementById('booking-modal');
+      const formView = document.getElementById('booking-form-view');
+      const loadingView = document.getElementById('booking-loading');
+      const successView = document.getElementById('booking-success');
+      const bookingForm = document.getElementById('booking-form');
+      let basePrice = 85000;
+      let isQuoteOnly = false;
+
+      function formatMoney(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function updateTotal() {
+        if (isQuoteOnly) {
+          document.getElementById('estimated-total').textContent = 'Quote';
+          return;
+        }
+        const mult = parseFloat(document.getElementById('timeline').value) || 1;
+        document.getElementById('estimated-total').textContent = formatMoney(basePrice * mult);
+      }
+
+      function openBooking(name, price, specialty) {
+        isQuoteOnly = !price || price === '0' || price === 'quote';
+        basePrice = isQuoteOnly ? 0 : parseFloat(price);
+        document.getElementById('modal-killer-name').textContent = name;
+        document.getElementById('modal-specialty').textContent = specialty;
+        document.getElementById('modal-base-display').textContent = isQuoteOnly ? 'Custom quote' : formatMoney(basePrice);
+        document.getElementById('timeline').value = '1.0';
+        document.getElementById('payment').value = 'BTC';
+        document.getElementById('target-details').value = '';
+        formView.classList.remove('hidden');
+        loadingView.classList.add('hidden');
+        successView.classList.add('hidden');
+        updateTotal();
+        bookingModal.hidden = false;
+        requestAnimationFrame(() => bookingModal.classList.add('open'));
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBooking() {
+        bookingModal.classList.remove('open');
+        setTimeout(() => {
+          bookingModal.hidden = true;
+          document.body.style.overflow = '';
+        }, 400);
+      }
+
+      document.querySelectorAll('.hire-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBooking(btn.dataset.name, btn.dataset.price, btn.dataset.specialty);
+        });
+      });
+
+      document.querySelectorAll('.package-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBooking(btn.dataset.name, btn.dataset.price, btn.dataset.specialty);
+        });
+      });
+
+      document.getElementById('timeline').addEventListener('change', updateTotal);
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const details = document.getElementById('target-details').value.trim();
+        if (!details) {
+          document.getElementById('target-details').focus();
+          return;
+        }
+        formView.classList.add('hidden');
+        loadingView.classList.remove('hidden');
+        successView.classList.add('hidden');
+
+        setTimeout(() => {
+          const id = 'TK-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+          document.getElementById('contract-id').textContent = id;
+          loadingView.classList.add('hidden');
+          successView.classList.remove('hidden');
+          successView.classList.remove('success-anim');
+          void successView.offsetWidth;
+          successView.classList.add('success-anim');
+        }, 1800);
+      });
+
+      bookingModal.querySelectorAll('.modal-close').forEach((btn) => {
+        btn.addEventListener('click', closeBooking);
+      });
+      bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeBooking();
+      });
+
+      /* Portal modal */
+      const portalModal = document.getElementById('portal-modal');
+      const portalLogin = document.getElementById('portal-login-view');
+      const portalResult = document.getElementById('portal-result');
+      const portalForm = document.getElementById('portal-form');
+
+      function openPortal() {
+        portalLogin.classList.remove('hidden');
+        portalResult.classList.add('hidden');
+        portalForm.reset();
+        portalModal.hidden = false;
+        requestAnimationFrame(() => portalModal.classList.add('open'));
+        document.body.style.overflow = 'hidden';
+        toggleMobile(false);
+      }
+
+      function closePortal() {
+        portalModal.classList.remove('open');
+        setTimeout(() => {
+          portalModal.hidden = true;
+          document.body.style.overflow = '';
+        }, 400);
+      }
+
+      ['btn-portal', 'btn-portal-mobile', 'btn-portal-cta'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openPortal);
+      });
+      document.querySelectorAll('.portal-link').forEach((el) => el.addEventListener('click', openPortal));
+      document.getElementById('btn-custom-quote')?.addEventListener('click', openPortal);
+
+      portalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        portalLogin.classList.add('hidden');
+        portalResult.classList.remove('hidden');
+        portalResult.classList.remove('success-anim');
+        void portalResult.offsetWidth;
+        portalResult.classList.add('success-anim');
+      });
+
+      portalModal.querySelectorAll('.portal-close').forEach((btn) => {
+        btn.addEventListener('click', closePortal);
+      });
+      portalModal.addEventListener('click', (e) => {
+        if (e.target === portalModal) closePortal();
+      });
+
+      /* Escape */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (bookingModal.classList.contains('open')) closeBooking();
+          if (portalModal.classList.contains('open')) closePortal();
+        }
+      });
+
+      /* Smooth scroll with nav offset */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const id = anchor.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
