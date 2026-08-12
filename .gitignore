@@ -6,3 +6,8 @@ Thumbs.db
 *.swp
 .env
 .env.*
+__pycache__/
+*.pyc
+docs/full.png
+docs/fullpage.png
+docs/hero.png

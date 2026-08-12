@@ -1,54 +1,81 @@
 # THE KILLER
 
-Dark landing page for a fake premium contract network. Built as a frontend flex — one HTML file, no framework, no backend.
+Dark landing page for a fake premium contract network. One HTML file, no framework, no backend.
 
-Looks expensive. Is completely fictional.
+Looks expensive. Completely fictional.
 
----
-
-## Preview
-
-Open `index.html` in a browser.
-
-Or serve it:
-
-```bash
-npx serve .
-```
-
-```bash
-python -m http.server 8080
-```
+**Live files:** open [`index.html`](./index.html) in a browser.
 
 ---
 
-## What you get
+## Screenshots
 
-- Sticky nav + cinematic hero
-- Trust stats bar
-- How it works (4 steps)
-- Services strip
-- 6 specialist cards with specialty filters + sort (rating / price)
-- Contract packages: Basic · Clean Job · Executive · Custom
-- Hire modal — timeline markup, crypto payment, loading → fake contract ID
-- Demo client portal (always rejects you, on purpose)
-- FAQ accordion
-- Mobile menu, hover polish, scroll reveals
+### Hero
+Big headline, two CTAs, private-membership vibe. Dark red ambient glow without going full “AI purple mesh.”
 
-Tone is cold, a little dry. Not meme-y.
+![Hero section](docs/01-hero.jpg)
+
+### Trust bar
+Quick social proof strip under the hero — success rate, contracts, countries, rating.
+
+![Trust stats](docs/02-trust.jpg)
+
+### How it works
+Four steps: brief → match → escrow → quiet resolution. Cards lift on hover.
+
+![How it works](docs/03-how.jpg)
+
+### Specialists
+The main section. Six operatives with filters (specialty) and sort (rating / price). Hire opens the booking modal.
+
+![Specialists grid](docs/04-specialists.jpg)
+
+### Contract packages
+Four tiers. Clean Job has the “Most Chosen” badge; Executive gets the gold treatment and big price type.
+
+![Pricing cards](docs/05-pricing.jpg)
+
+### Testimonials
+Anonymous client quotes. Cold tone, short lines.
+
+![Testimonials](docs/06-testimonials.jpg)
+
+### FAQ
+Accordion answers. Includes the “this is fiction” clarification so nobody gets the wrong idea.
+
+![FAQ accordion](docs/07-faq.jpg)
+
+---
+
+## What’s interactive
+
+| Feature | Behavior |
+|--------|----------|
+| Specialty filters | Pills filter the specialist grid |
+| Sort | Rating / price up / price down |
+| Hire / package buttons | Opens dark booking modal |
+| Modal pricing | Timeline multiplies base rate |
+| Confirm contract | Loading state → fake Contract ID |
+| Client Portal | Demo login that always rejects |
+| Mobile menu | Burger + slide panel |
+| FAQ | Expand / collapse |
 
 ---
 
 ## Stack
 
-| Piece | Choice |
-|--------|--------|
-| Markup | Single `index.html` |
-| Style | Tailwind (CDN) + custom CSS |
-| Logic | Vanilla JS |
-| Art | Local portraits in `/assets` |
+- `index.html` — markup + Tailwind CDN + vanilla JS
+- `/assets` — specialist portraits
+- `/docs` — README screenshots
 
-No build step. No npm install required to view.
+No build step. No npm required to view.
+
+```bash
+# optional local server
+npx serve .
+# or
+python -m http.server 8080
+```
 
 ---
 
@@ -57,13 +84,9 @@ No build step. No npm install required to view.
 ```
 the-killer/
 ├── index.html
-├── assets/
-│   ├── specter.jpg
-│   ├── wraith.jpg
-│   ├── viper.jpg
-│   ├── kraken.jpg
-│   ├── shade.jpg
-│   └── phantom.jpg
+├── assets/          # portraits
+├── docs/            # screenshots
+├── scripts/         # screenshot helper (optional)
 └── README.md
 ```
 
@@ -71,9 +94,7 @@ the-killer/
 
 ## Heads-up
 
-This is satire / design practice only. No real services. Keep the footer disclaimer if you fork it — saves everyone a weird conversation later.
-
----
+Satire / frontend practice only. Not a real service. Keep the footer disclaimer if you fork it.
 
 ## License
 
